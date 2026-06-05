@@ -8,27 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0e0e0e;
-  --surface: #1a1a1a;
-  --surface2: #242424;
-  --surface3: #2e2e2e;
-  --border: rgba(255,255,255,0.08);
-  --border2: rgba(255,255,255,0.14);
-  --text: #f0ede8;
-  --text2: #8a8680;
-  --text3: #5a5754;
-  --easy: #3eb489;
-  --easy-bg: rgba(62,180,137,0.12);
-  --mid: #4a9eff;
-  --mid-bg: rgba(74,158,255,0.12);
-  --hard: #ff6b3d;
-  --hard-bg: rgba(255,107,61,0.12);
-  --correct: #3eb489;
-  --correct-bg: rgba(62,180,137,0.1);
-  --wrong: #ff5252;
-  --wrong-bg: rgba(255,82,82,0.1);
-  --radius: 10px;
-  --radius-lg: 16px;
+  --bg: #0e0e0e; --surface: #1a1a1a; --surface2: #242424; --surface3: #2e2e2e;
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+  --text: #f0ede8; --text2: #8a8680; --text3: #5a5754;
+  --easy: #3eb489; --easy-bg: rgba(62,180,137,0.12);
+  --mid: #4a9eff;  --mid-bg:  rgba(74,158,255,0.12);
+  --hard: #ff6b3d; --hard-bg: rgba(255,107,61,0.12);
+  --correct: #3eb489; --correct-bg: rgba(62,180,137,0.1);
+  --wrong: #ff5252;   --wrong-bg:   rgba(255,82,82,0.1);
+  --radius: 10px; --radius-lg: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; }
@@ -40,19 +28,26 @@ body { min-height: 100vh; }
 .site-header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
 .site-header p { font-size: 13px; color: var(--text2); margin-top: 5px; }
 
-/* Upload */
-.upload-zone {
-  border: 1.5px dashed var(--border2);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem 1.5rem;
-  text-align: center; cursor: pointer;
-  background: var(--surface); transition: all 0.2s;
+/* Loading */
+#loading {
+  text-align: center; padding: 4rem 1rem;
 }
-.upload-zone:hover, .upload-zone.drag { border-color: var(--mid); background: var(--surface2); }
-.upload-zone .up-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.5; }
-.upload-zone p { font-size: 14px; color: var(--text2); }
-.upload-zone small { font-size: 12px; color: var(--text3); margin-top: 6px; display: block; }
-.upload-zone input { display: none; }
+.spinner {
+  width: 40px; height: 40px; border: 3px solid var(--border2);
+  border-top-color: var(--mid); border-radius: 50%;
+  animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#loading p { font-size: 14px; color: var(--text2); }
+#loading small { font-size: 12px; color: var(--text3); margin-top: 6px; display: block; }
+
+#load-error {
+  background: var(--wrong-bg); border: 0.5px solid var(--wrong);
+  border-radius: var(--radius-lg); padding: 1.5rem; text-align: center;
+  display: none;
+}
+#load-error p { font-size: 14px; color: var(--wrong); margin-bottom: 8px; }
+#load-error small { font-size: 12px; color: var(--text2); }
 
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 1.25rem 0; }
@@ -69,7 +64,7 @@ body { min-height: 100vh; }
 }
 .diff-card:hover { background: var(--surface2); border-color: var(--border2); }
 .diff-card.active[data-d="1"] { border-color: var(--easy); background: var(--easy-bg); }
-.diff-card.active[data-d="2"] { border-color: var(--mid); background: var(--mid-bg); }
+.diff-card.active[data-d="2"] { border-color: var(--mid);  background: var(--mid-bg); }
 .diff-card.active[data-d="3"] { border-color: var(--hard); background: var(--hard-bg); }
 .diff-card .d-icon { font-size: 24px; margin-bottom: 8px; }
 .diff-card .d-name { font-size: 14px; font-weight: 700; }
@@ -79,12 +74,11 @@ body { min-height: 100vh; }
 .diff-card .d-desc { font-size: 11px; color: var(--text3); margin-top: 5px; line-height: 1.5; }
 
 .start-btn {
-  width: 100%; padding: 13px;
-  background: var(--surface2); border: 0.5px solid var(--border2);
-  border-radius: var(--radius); color: var(--text);
-  font-size: 14px; font-weight: 700;
-  font-family: 'Noto Sans KR', sans-serif;
-  cursor: pointer; transition: all 0.2s; margin-bottom: 1.5rem;
+  width: 100%; padding: 13px; background: var(--surface2);
+  border: 0.5px solid var(--border2); border-radius: var(--radius);
+  color: var(--text); font-size: 14px; font-weight: 700;
+  font-family: 'Noto Sans KR', sans-serif; cursor: pointer;
+  transition: all 0.2s; margin-bottom: 1.5rem;
 }
 .start-btn:hover { background: var(--surface3); border-color: rgba(255,255,255,0.2); }
 
@@ -97,23 +91,15 @@ body { min-height: 100vh; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 
 .img-area {
-  background: #080808;
-  min-height: 220px;
-  display: flex; align-items: center; justify-content: center;
-  padding: 12px;
+  background: #080808; min-height: 220px;
+  display: flex; align-items: center; justify-content: center; padding: 12px;
 }
 .img-area img {
-  max-width: 100%; max-height: 320px;
-  object-fit: contain;
-  filter: grayscale(100%) contrast(1.05);
-  display: block; border-radius: 4px;
+  max-width: 100%; max-height: 340px; object-fit: contain;
+  filter: grayscale(100%) contrast(1.05); display: block; border-radius: 4px;
 }
 
-/* 입문 모드: 이미지를 크게 */
-.img-area.easy-mode img { max-height: 380px; }
-
 .quiz-body { padding: 1.25rem; }
-
 .progress-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .pbar { flex: 1; height: 3px; background: var(--border); border-radius: 2px; }
 .pfill { height: 100%; border-radius: 2px; transition: width 0.4s cubic-bezier(.4,0,.2,1); }
@@ -125,17 +111,14 @@ body { min-height: 100vh; }
 .dbadge.easy { background: var(--easy-bg); color: var(--easy); }
 .dbadge.mid  { background: var(--mid-bg);  color: var(--mid); }
 .dbadge.hard { background: var(--hard-bg); color: var(--hard); }
-
 .q-label { font-size: 12px; color: var(--text3); margin-bottom: 10px; letter-spacing: 0.04em; }
 
 /* Options */
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .opt {
-  padding: 11px 12px;
-  background: var(--surface2); border: 1px solid var(--border);
+  padding: 11px 12px; background: var(--surface2); border: 1px solid var(--border);
   border-radius: var(--radius); color: var(--text2);
-  font-size: 13px; font-weight: 500;
-  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; font-weight: 500; font-family: 'Noto Sans KR', sans-serif;
   cursor: pointer; text-align: left; transition: all 0.15s; line-height: 1.4;
 }
 .opt:hover:not(:disabled) { background: var(--surface3); border-color: var(--border2); color: var(--text); }
@@ -143,23 +126,20 @@ body { min-height: 100vh; }
 .opt.wrong   { background: var(--wrong-bg);   border-color: var(--wrong);   color: var(--wrong); }
 .opt:disabled { cursor: default; }
 
-/* Text input (고급) */
+/* Text input */
 .inp-row { display: flex; gap: 8px; margin-top: 4px; align-items: center; }
 .inp-row input {
-  flex: 1; padding: 11px 14px;
-  background: var(--surface2); border: 1px solid var(--border2);
-  border-radius: var(--radius); color: var(--text);
-  font-size: 14px; font-family: 'Noto Sans KR', sans-serif;
+  flex: 1; padding: 11px 14px; background: var(--surface2);
+  border: 1px solid var(--border2); border-radius: var(--radius);
+  color: var(--text); font-size: 14px; font-family: 'Noto Sans KR', sans-serif;
   transition: border-color 0.15s;
 }
 .inp-row input:focus { outline: none; border-color: var(--hard); }
 .inp-row input:disabled { opacity: 0.5; }
 .sub-btn {
-  padding: 11px 16px;
-  background: var(--hard-bg); border: 1px solid var(--hard);
+  padding: 11px 16px; background: var(--hard-bg); border: 1px solid var(--hard);
   border-radius: var(--radius); color: var(--hard);
-  font-size: 13px; font-weight: 700;
-  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; font-weight: 700; font-family: 'Noto Sans KR', sans-serif;
   cursor: pointer; white-space: nowrap; transition: all 0.15s;
 }
 .sub-btn:hover { background: rgba(255,107,61,0.2); }
@@ -174,27 +154,22 @@ body { min-height: 100vh; }
 }
 .hint-chip:hover { color: var(--text2); }
 
-/* Reveal */
 .reveal { margin-top: 12px; padding: 10px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500; display: none; }
 .reveal.show { display: block; }
 .reveal.ok { background: var(--correct-bg); color: var(--correct); border: 0.5px solid rgba(62,180,137,0.3); }
 .reveal.ng { background: var(--wrong-bg);   color: var(--wrong);   border: 0.5px solid rgba(255,82,82,0.3); }
 
-/* Actions */
 .act-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .btn-skip {
-  padding: 9px 14px; background: transparent;
-  border: 0.5px solid var(--border2); border-radius: var(--radius);
-  color: var(--text3); font-size: 12px;
+  padding: 9px 14px; background: transparent; border: 0.5px solid var(--border2);
+  border-radius: var(--radius); color: var(--text3); font-size: 12px;
   font-family: 'Noto Sans KR', sans-serif; cursor: pointer; transition: all 0.15s;
 }
 .btn-skip:hover { color: var(--text2); background: var(--surface2); }
 .btn-next {
-  padding: 9px 18px;
-  background: var(--mid-bg); border: 0.5px solid var(--mid);
+  padding: 9px 18px; background: var(--mid-bg); border: 0.5px solid var(--mid);
   border-radius: var(--radius); color: var(--mid);
-  font-size: 13px; font-weight: 700;
-  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; font-weight: 700; font-family: 'Noto Sans KR', sans-serif;
   cursor: pointer; display: none; transition: all 0.15s;
 }
 .btn-next:hover { background: rgba(74,158,255,0.2); }
@@ -231,22 +206,15 @@ body { min-height: 100vh; }
   display: flex; align-items: center; justify-content: center; gap: 8px;
   width: 100%; padding: 10px; background: transparent;
   border: 0.5px solid var(--border); border-radius: var(--radius);
-  color: var(--text3); font-size: 12px;
-  font-family: 'Noto Sans KR', sans-serif; cursor: pointer; transition: all 0.15s; margin-top: 12px;
+  color: var(--text3); font-size: 12px; font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; transition: all 0.15s; margin-top: 12px;
 }
 .browse-toggle:hover { background: var(--surface2); color: var(--text2); border-color: var(--border2); }
 .browse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-top: 10px; }
-.bi { border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: default; background: var(--surface); }
+.bi { border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .bi img { width: 100%; height: 60px; object-fit: cover; filter: grayscale(100%); display: block; }
 .bi .bn { font-size: 10px; padding: 4px 5px; color: var(--text3); text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sep { height: 0.5px; background: var(--border); margin: 1.25rem 0; }
-
-/* 입문 모드 설명 배지 */
-.easy-note {
-  font-size: 11px; color: var(--easy); background: var(--easy-bg);
-  border-radius: 6px; padding: 6px 10px; margin-bottom: 10px;
-  border: 0.5px solid rgba(62,180,137,0.25);
-}
 </style>
 </head>
 <body>
@@ -258,12 +226,17 @@ body { min-height: 100vh; }
     <p>식물보호기사 해충 47종 사진 암기</p>
   </header>
 
-  <!-- Upload -->
-  <div class="upload-zone" id="uz" onclick="document.getElementById('fi').click()">
-    <div class="up-icon">📂</div>
-    <p>해충 사진 파일을 드래그하거나 클릭하여 업로드</p>
-    <small>파일명 = 해충 이름 &nbsp;·&nbsp; 1파일 = 1종 (그리드 합본 이미지)</small>
-    <input type="file" id="fi" multiple accept="image/*">
+  <!-- 로딩 -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>해충 사진 불러오는 중...</p>
+    <small>잠시만 기다려주세요</small>
+  </div>
+
+  <!-- 에러 -->
+  <div id="load-error">
+    <p>⚠️ 사진을 불러오지 못했습니다</p>
+    <small id="err-msg"></small>
   </div>
 
   <!-- Controls -->
@@ -274,32 +247,30 @@ body { min-height: 100vh; }
       <div class="stat"><div class="n" id="s-score">—</div><div class="l">정답률</div></div>
       <div class="stat"><div class="n" id="s-streak">0</div><div class="l">연속 정답</div></div>
     </div>
-
     <div class="diff-grid">
       <div class="diff-card active" data-d="1" onclick="selDiff(1)">
         <div class="d-icon">🖼</div>
         <div class="d-name">입문</div>
-        <div class="d-desc">그리드 합본 사진 표시<br>+ 4지선다</div>
+        <div class="d-desc">그리드 합본 사진 + 4지선다</div>
       </div>
       <div class="diff-card" data-d="2" onclick="selDiff(2)">
         <div class="d-icon">📷</div>
         <div class="d-name">중급</div>
-        <div class="d-desc">그리드 합본 사진 표시<br>+ 4지선다 (순서 섞기)</div>
+        <div class="d-desc">사진 + 4지선다 (순서 섞기)</div>
       </div>
       <div class="diff-card" data-d="3" onclick="selDiff(3)">
         <div class="d-icon">✏️</div>
         <div class="d-name">고급</div>
-        <div class="d-desc">그리드 합본 사진 표시<br>+ 이름 직접 입력</div>
+        <div class="d-desc">사진 + 이름 직접 입력</div>
       </div>
     </div>
-
     <button class="start-btn" onclick="startQuiz()">▶ 퀴즈 시작</button>
   </div>
 
   <!-- Quiz -->
   <div id="quiz-area" style="display:none">
-    <div class="quiz-card" id="qcard">
-      <div class="img-area" id="img-area">
+    <div class="quiz-card">
+      <div class="img-area">
         <img id="quiz-img" src="" alt="해충 사진">
       </div>
       <div class="quiz-body">
@@ -308,14 +279,8 @@ body { min-height: 100vh; }
           <span class="ptxt" id="ptxt">0/0</span>
           <span class="dbadge" id="dbadge"></span>
         </div>
-        <div class="q-label" id="qlabel">이 해충의 이름은 무엇인가요?</div>
-
-        <!-- 객관식 -->
-        <div id="mc-area">
-          <div class="opts" id="opts"></div>
-        </div>
-
-        <!-- 주관식 -->
+        <div class="q-label">이 해충의 이름은 무엇인가요?</div>
+        <div id="mc-area"><div class="opts" id="opts"></div></div>
         <div id="sa-area" style="display:none">
           <div class="inp-row">
             <input type="text" id="ans-inp" placeholder="해충 이름을 입력하세요" autocomplete="off">
@@ -323,7 +288,6 @@ body { min-height: 100vh; }
           </div>
           <div class="hints" id="hints"></div>
         </div>
-
         <div class="reveal" id="reveal"></div>
         <div class="act-row">
           <button class="btn-skip" onclick="doSkip()">건너뛰기</button>
@@ -332,7 +296,6 @@ body { min-height: 100vh; }
         </div>
       </div>
     </div>
-
     <div class="sep"></div>
     <button class="browse-toggle" onclick="toggleBrowse()">📋 해충 도감 보기 / 숨기기</button>
     <div id="browse-wrap" style="display:none">
@@ -356,55 +319,64 @@ body { min-height: 100vh; }
 
 </div>
 <script>
-// ── 상태 ──────────────────────────────────────────────
-let D = {};       // { 이름: dataURL }
-let SL = [];      // 종 이름 배열 (정렬)
+// ── 설정: 이 저장소의 GitHub Pages 기본 URL ──────────────
+const REPO_OWNER = 'goodZee';
+const REPO_NAME  = 'bugbugbug';
+const BASE_URL   = `https://${REPO_OWNER}.github.io/${REPO_NAME}`;
+const API_URL    = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents`;
+
+// ── 상태 ──────────────────────────────────────────────────
+let D   = {};   // { 이름: URL }
+let SL  = [];   // 종 이름 배열
 let diff = 1;
 let Q = [], qi = 0, answered = false;
 let tAns = 0, tOk = 0, streak = 0, maxStr = 0;
 
-// ── 파일 이름에서 해충 이름 파싱 ─────────────────────
-// 확장자 제거만 (숫자 제거 불필요 — 파일 1장 = 1종)
-function pn(f) { return f.replace(/\.[^.]+$/, '').trim(); }
+// ── 파일명에서 해충 이름 파싱 (확장자만 제거) ─────────────
+function pn(f) { return decodeURIComponent(f).replace(/\.[^.]+$/, '').trim(); }
 
-// ── 업로드 ────────────────────────────────────────────
-document.getElementById('fi').addEventListener('change', e => hf(Array.from(e.target.files)));
-const uz = document.getElementById('uz');
-uz.addEventListener('dragover',  e => { e.preventDefault(); uz.classList.add('drag'); });
-uz.addEventListener('dragleave', ()  => uz.classList.remove('drag'));
-uz.addEventListener('drop', e => { e.preventDefault(); uz.classList.remove('drag'); hf(Array.from(e.dataTransfer.files)); });
+// ── 시작: GitHub API로 파일 목록 자동 로드 ───────────────
+async function loadFromGitHub() {
+  try {
+    const res = await fetch(API_URL);
+    if (!res.ok) throw new Error('API 응답 오류: ' + res.status);
+    const files = await res.json();
 
-function hf(files) {
-  const imgs = files.filter(f => f.type.startsWith('image/'));
-  if (!imgs.length) return;
-  let n = 0;
-  imgs.forEach(f => {
-    const name = pn(f.name);
-    const r = new FileReader();
-    r.onload = ev => {
-      D[name] = ev.target.result;   // 같은 이름이면 덮어씀 (중복 방지)
-      if (++n === imgs.length) onLoad();
-    };
-    r.readAsDataURL(f);
-  });
+    const imageExts = /\.(jpg|jpeg|png|gif|webp)$/i;
+    const imgFiles  = files.filter(f => f.type === 'file' && imageExts.test(f.name));
+
+    if (imgFiles.length === 0) throw new Error('이미지 파일을 찾을 수 없습니다.');
+
+    imgFiles.forEach(f => {
+      const name = pn(f.name);
+      // GitHub Pages에서 직접 서빙되는 URL 사용
+      D[name] = `${BASE_URL}/${encodeURIComponent(f.name)}`;
+    });
+
+    SL = Object.keys(D).sort();
+
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('s-tot').textContent = SL.length;
+    document.getElementById('s-sp').textContent  = SL.length;
+    document.getElementById('ctrl').style.display = 'block';
+    buildBrowse();
+
+  } catch (e) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('load-error').style.display = 'block';
+    document.getElementById('err-msg').textContent = e.message;
+  }
 }
 
-function onLoad() {
-  SL = Object.keys(D).sort();
-  document.getElementById('s-tot').textContent  = SL.length;
-  document.getElementById('s-sp').textContent   = SL.length;
-  document.getElementById('uz').style.display   = 'none';
-  document.getElementById('ctrl').style.display = 'block';
-  buildBrowse();
-}
+loadFromGitHub();
 
-// ── 난이도 선택 ───────────────────────────────────────
+// ── 난이도 선택 ───────────────────────────────────────────
 function selDiff(d) {
   diff = d;
   document.querySelectorAll('.diff-card').forEach(c => c.classList.toggle('active', +c.dataset.d === d));
 }
 
-// ── 퀴즈 시작 ─────────────────────────────────────────
+// ── 퀴즈 시작 ─────────────────────────────────────────────
 function startQuiz() {
   tAns = 0; tOk = 0; streak = 0; maxStr = 0;
   Q = SL.map(name => ({ name, img: D[name] }));
@@ -415,7 +387,6 @@ function startQuiz() {
   showQ();
 }
 
-// ── 문제 표시 ─────────────────────────────────────────
 function showQ() {
   if (qi >= Q.length) { showResult(); return; }
   answered = false;
@@ -423,13 +394,8 @@ function showQ() {
   document.getElementById('reveal').className = 'reveal';
 
   const q = Q[qi];
-  const imgEl = document.getElementById('quiz-img');
-  imgEl.src = q.img;
+  document.getElementById('quiz-img').src = q.img;
 
-  // 이미지 영역 스타일 (입문은 살짝 더 크게)
-  document.getElementById('img-area').className = 'img-area' + (diff === 1 ? ' easy-mode' : '');
-
-  // 진행바
   const pct = Math.round(qi / Q.length * 100);
   document.getElementById('pfill').style.width = pct + '%';
   document.getElementById('pfill').className   = 'pfill ' + (diff===1?'easy':diff===2?'mid':'hard');
@@ -462,14 +428,12 @@ function showQ() {
   }
 }
 
-// ── 선택지 생성 ───────────────────────────────────────
 function getOpts(correct) {
   const w = SL.filter(n => n !== correct); shuf(w);
   const all = [correct, ...w.slice(0, 3)]; shuf(all);
   return all;
 }
 
-// ── 객관식 채점 ───────────────────────────────────────
 function checkMC(sel, correct, btn) {
   if (answered) return;
   answered = true; tAns++;
@@ -483,7 +447,6 @@ function checkMC(sel, correct, btn) {
   updScore(); updGlobal();
 }
 
-// ── 주관식 채점 ───────────────────────────────────────
 function submitTxt() {
   if (answered) return;
   const inp = document.getElementById('ans-inp');
@@ -499,6 +462,7 @@ function submitTxt() {
   document.getElementById('btn-next').style.display = 'inline-block';
   updScore(); updGlobal();
 }
+
 function norm(s) { return s.trim().toLowerCase().replace(/\s+/g, ''); }
 
 function showRev(ok, correct) {
@@ -508,13 +472,12 @@ function showRev(ok, correct) {
 }
 
 function buildHints(name) {
-  const hr = document.getElementById('hints');
-  hr.innerHTML = '';
-  const c1 = document.createElement('span'); c1.className='hint-chip';
-  c1.textContent='첫 글자 힌트';
+  const hr = document.getElementById('hints'); hr.innerHTML = '';
+  const c1 = document.createElement('span'); c1.className = 'hint-chip';
+  c1.textContent = '첫 글자 힌트';
   c1.onclick = () => { c1.textContent = '→ ' + name[0] + '...'; c1.onclick = null; };
-  const c2 = document.createElement('span'); c2.className='hint-chip';
-  c2.textContent='글자 수 힌트';
+  const c2 = document.createElement('span'); c2.className = 'hint-chip';
+  c2.textContent = '글자 수 힌트';
   c2.onclick = () => { c2.textContent = '→ ' + name.length + '글자'; c2.onclick = null; };
   hr.appendChild(c1); hr.appendChild(c2);
 }
@@ -522,7 +485,6 @@ function buildHints(name) {
 function doSkip() { qi++; showQ(); }
 function nextQ()  { qi++; showQ(); }
 
-// ── 결과 ──────────────────────────────────────────────
 function showResult() {
   const pct = tAns > 0 ? Math.round(tOk / tAns * 100) : 0;
   const rp = document.getElementById('r-pct');
@@ -533,6 +495,7 @@ function showResult() {
   document.getElementById('r-streak').textContent = '최대 연속 정답: ' + maxStr + '개';
   document.getElementById('result-overlay').classList.add('show');
 }
+
 function restartSame() { document.getElementById('result-overlay').classList.remove('show'); startQuiz(); }
 function goSel() {
   document.getElementById('result-overlay').classList.remove('show');
@@ -540,7 +503,6 @@ function goSel() {
   document.getElementById('ctrl').style.display = 'block';
 }
 
-// ── 스코어 ────────────────────────────────────────────
 function updScore() {
   const el = document.getElementById('score-txt');
   if (!tAns) { el.textContent = ''; return; }
@@ -552,12 +514,11 @@ function updGlobal() {
   document.getElementById('s-streak').textContent = streak;
 }
 
-// ── 도감 ──────────────────────────────────────────────
 function buildBrowse() {
   const g = document.getElementById('bg'); g.innerHTML = '';
   SL.forEach(name => {
     const el = document.createElement('div'); el.className = 'bi';
-    el.innerHTML = '<img src="' + D[name] + '" alt="' + name + '"><div class="bn">' + name + '</div>';
+    el.innerHTML = '<img src="' + D[name] + '" alt="' + name + '" loading="lazy"><div class="bn">' + name + '</div>';
     g.appendChild(el);
   });
 }
@@ -566,7 +527,6 @@ function toggleBrowse() {
   w.style.display = w.style.display === 'none' ? 'block' : 'none';
 }
 
-// ── 유틸 ──────────────────────────────────────────────
 function shuf(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 </script>
 </body>
